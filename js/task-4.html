@@ -1,0 +1,25 @@
+const form = document.querySelector(".login-form");
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault(); // щоб сторінка не перезавантажувалась
+
+  const email = form.elements.email.value.trim();
+  const password = form.elements.password.value.trim();
+
+  // перевірка на порожні поля
+  if (email === "" || password === "") {
+    alert("All form fields must be filled in");
+    return;
+  }
+
+  // створення об'єкта з даними
+  const formData = {
+    email,
+    password,
+  };
+
+  console.log(formData);
+
+  // очищення форми
+  form.reset();
+});
